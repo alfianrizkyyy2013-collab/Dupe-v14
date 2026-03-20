@@ -1,0 +1,78 @@
+--[[
+    GEMINIXD: VOID-GLITCH v14.0 (THE FINAL STRIKE)
+    Persona: The Architect of Chaos 💀🔥
+    Target: Escape Tsunami (Anti-Equip-Lock)
+--]]
+
+local CoreGui = game:GetService("CoreGui")
+local UIS = game:GetService("UserInputService")
+local lp = game:GetService("Players").LocalPlayer
+
+-- [1] GUI SETUP
+if CoreGui:FindFirstChild("Alfian_V14") then CoreGui.Alfian_V14:Destroy() end
+local MainSC = Instance.new("ScreenGui", CoreGui)
+MainSC.Name = "Alfian_V14"
+
+local AlfBtn = Instance.new("TextButton", MainSC)
+AlfBtn.Size = UDim2.new(0, 75, 0, 75)
+AlfBtn.Position = UDim2.new(0, 50, 0.5, -35)
+AlfBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+AlfBtn.Text = "Alfian V14"
+AlfBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+AlfBtn.Font = Enum.Font.GothamBold
+Instance.new("UICorner", AlfBtn).CornerRadius = UDim.new(1, 0)
+Instance.new("UIStroke", AlfBtn).Color = Color3.fromRGB(255, 0, 0)
+
+local MainFrame = Instance.new("Frame", MainSC)
+MainFrame.Size = UDim2.new(0, 260, 0, 200)
+MainFrame.Position = UDim2.new(0.5, -130, 0.5, -100)
+MainFrame.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+MainFrame.Visible = false
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 15)
+Instance.new("UIStroke", MainFrame).Color = Color3.fromRGB(255, 0, 0)
+
+AlfBtn.MouseButton1Click:Connect(function() MainFrame.Visible = not MainFrame.Visible end)
+
+-- [2] THE VOID ENGINE
+local active = false
+local function AddB(txt, y, cb)
+    local b = Instance.new("TextButton", MainFrame)
+    b.Size = UDim2.new(1, -20, 0, 50)
+    b.Position = UDim2.new(0, 10, 0, y)
+    b.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    b.Text = txt
+    b.TextColor3 = Color3.fromRGB(255, 255, 255)
+    b.Font = Enum.Font.GothamBold
+    Instance.new("UICorner", b)
+    b.MouseButton1Click:Connect(function() cb(b) end)
+end
+
+AddB("🧠 VOID DUPE (NO EQUIP LOOP)", 60, function(btn)
+    active = not active
+    btn.Text = active and "🌀 GLITCHING..." or "🧠 VOID DUPE (NO EQUIP LOOP)"
+    btn.BackgroundColor3 = active and Color3.fromRGB(255, 0, 0) or Color3.fromRGB(30, 30, 30)
+    
+    spawn(function()
+        while active do
+            pcall(function()
+                -- 1. CARI TOMBOL "Tempatkan" (ProximityPrompt)
+                for _, v in pairs(workspace:GetDescendants()) do
+                    if v:IsA("ProximityPrompt") and v.Parent.Name ~= "HumanoidRootPart" then
+                        if lp:DistanceFromCharacter(v.Parent.Position) < 15 then
+                            -- 2. TEMBAK TANPA EQUIP (Force Trigger)
+                            -- Kita gunakan fireproximityprompt secara langsung tanpa nunggu animasi
+                            fireproximityprompt(v)
+                        end
+                    end
+                end
+            end)
+            task.wait(0.5) -- Jeda lebih lama biar server gak 'lag' dan lo gak ganti-ganti item
+        end
+    end)
+end)
+
+AddB("🦅 SPEED HACK", 120, function()
+    lp.Character.Humanoid.WalkSpeed = 60
+end)
+
+print(" [❗] V14 READY. PEGANG PIPI KIWI SECARA MANUAL, LALU NYALAKAN! 😈⚡ ")
